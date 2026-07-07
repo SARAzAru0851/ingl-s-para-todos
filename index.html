@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="img/ico.ico"
-
+    <link rel="icon" href="img/ico.ico">
+    <title>Inglés para todos</title>
 </head>
 <body>
     <div class="container">
@@ -48,15 +48,38 @@
 
     <script>
         function mostrarSeccion(seccionId) {
+            if (!seccionId) {
+                console.error('mostrarSeccion: no section ID provided');
+                return;
+            }
             var secciones = document.getElementsByClassName("mini-seccion");
             for (var i = 0; i < secciones.length; i++) {
                 secciones[i].style.display = "none";
             }
-            document.getElementById(seccionId).style.display = "block";
+            var seccion = document.getElementById(seccionId);
+            if (!seccion) {
+                console.error('mostrarSeccion: element not found with ID "' + seccionId + '"');
+                return;
+            }
+            seccion.style.display = "block";
         }
+
         function cerrarSeccion(seccionId) {
-            document.getElementById(seccionId).style.display = "none";
+            if (!seccionId) {
+                console.error('cerrarSeccion: no section ID provided');
+                return;
+            }
+            var seccion = document.getElementById(seccionId);
+            if (!seccion) {
+                console.error('cerrarSeccion: element not found with ID "' + seccionId + '"');
+                return;
+            }
+            seccion.style.display = "none";
         }
+
+        window.addEventListener('error', function(event) {
+            console.error('Unhandled error:', event.message, 'at', event.filename + ':' + event.lineno);
+        });
     </script>
     <br>
     <h2>Nuestro proposito</h2>
@@ -73,43 +96,42 @@
                 Instagram: @Inglés_para_todos_Oficial <br>    
             </span>
             <div class="image-container">
-                <img src="img/icons8-facebook-48.png" alt="Facebook">
-                <img src="img/icons8-instagram-48.png" alt="Instagram">
+                <img src="img/icons8-facebook-48.png" alt="Facebook" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
+                <img src="img/icons8-instagram-48.png" alt="Instagram" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
             </div>
         </li>
         <li>
             <span>Cerca de tu comunidad <br></span>
             <div class="image-container">
-                <img src="img/icons8-mapa-100.png" alt="Mapa">
+                <img src="img/icons8-mapa-100.png" alt="Mapa" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
             </div>
         </li>
         <li>
             <span>Aprende con nosotros desde nivel básico</span>
             <div class="image-container">
-                <img src="img/icons8-abc-40.png" alt="ABC">
+                <img src="img/icons8-abc-40.png" alt="ABC" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
             </div>
         </li>
         <li>
             <span>Clases divertidas e interactivas</span>
             <div class="image-container">
-                <img src="img/icons8-tetris.gif" alt="Tetris">
+                <img src="img/icons8-tetris.gif" alt="Tetris" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
             </div>
         </li>
         <li>
             <span>Únete a classroom</span>
             <a href="https://classroom.google.com/c/NzExNjQ0MTMzMTg2?cjc=b7473f2" target="_blank">
                 <div class="image-container">
-                    <img src="img/aula.png" alt="Classroom">
+                    <img src="img/aula.png" alt="Classroom" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
                 </div>
             </a>
         </li>
         <li>
             <span>No importa tu nivel, realizamos examen de colocación</span>
             <div class="image-container">
-                <img src="img/icons8-examen.gif" alt="Examen">
+                <img src="img/icons8-examen.gif" alt="Examen" onerror="this.style.display='none'; console.error('Failed to load image: ' + this.src)">
             </div>
         </li>
     </ul>
-</div>
 </body>
 </html>
