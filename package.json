@@ -1,0 +1,16 @@
+{
+  "name": "ingl-s-para-todos",
+  "version": "1.0.0",
+  "main": "scripts.js",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1"
+  }
+}
