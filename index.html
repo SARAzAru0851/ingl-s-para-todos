@@ -47,15 +47,18 @@
     </div>
 
     <script>
+        function setSeccionDisplay(seccionId, display) {
+            document.getElementById(seccionId).style.display = display;
+        }
         function mostrarSeccion(seccionId) {
             var secciones = document.getElementsByClassName("mini-seccion");
             for (var i = 0; i < secciones.length; i++) {
                 secciones[i].style.display = "none";
             }
-            document.getElementById(seccionId).style.display = "block";
+            setSeccionDisplay(seccionId, "block");
         }
         function cerrarSeccion(seccionId) {
-            document.getElementById(seccionId).style.display = "none";
+            setSeccionDisplay(seccionId, "none");
         }
     </script>
     <br>
